@@ -1,0 +1,155 @@
+.InfoBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.cardContainer {
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.5s ease-out;
+}
+
+.cardContainer .MuiCard-root {
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.3s ease;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+}
+
+.cardContainer .MuiCard-root:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+.cardContainer .MuiCardMedia-root {
+  height: 180px;
+  position: relative;
+}
+
+.cardContainer .MuiCardMedia-root::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.6) 0%, rgba(118, 75, 162, 0.6) 100%);
+}
+
+.cardContainer .MuiCardContent-root {
+  padding: 20px !important;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+}
+
+.cardContainer .MuiTypography-h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold !important;
+  color: #2c3e50;
+  margin-bottom: 12px !important;
+  font-size: 1.3rem !important;
+}
+
+.cardContainer .MuiTypography-h5 svg {
+  animation: pulse 2s infinite;
+  font-size: 1.5rem !important;
+}
+
+.cardContainer .MuiTypography-body2 {
+  color: #555 !important;
+}
+
+.cardContainer .MuiTypography-body2 p {
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cardContainer .MuiTypography-body2 p:hover {
+  transform: translateX(3px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  background: #f0f7ff;
+}
+
+.cardContainer .MuiTypography-body2 p:first-child {
+  font-weight: bold;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.cardContainer .MuiTypography-body2 i {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .InfoBox {
+    padding: 5px;
+  }
+  
+  .cardContainer {
+    max-width: 100%;
+  }
+  
+  .cardContainer .MuiCardMedia-root {
+    height: 150px;
+  }
+  
+  .cardContainer .MuiCardContent-root {
+    padding: 15px !important;
+  }
+  
+  .cardContainer .MuiTypography-h5 {
+    font-size: 1.1rem !important;
+  }
+  
+  .cardContainer .MuiTypography-body2 p {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    margin: 6px 0;
+  }
+}

@@ -1,0 +1,174 @@
+.SearchBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 20px;
+  animation: fadeInDown 0.5s ease-out;
+}
+
+.SearchBox form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 500px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.SearchBox .MuiTextField-root {
+  flex: 1;
+  min-width: 200px;
+}
+
+.SearchBox .MuiOutlinedInput-root {
+  border-radius: 12px !important;
+  background-color: white !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* CRITICAL FIX: Make input text BLACK and visible */
+.SearchBox .MuiOutlinedInput-input {
+  color: #000000 !important;
+  font-weight: 600 !important;
+  font-size: 1.1rem !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Fix autocomplete text color */
+.SearchBox input:-webkit-autofill,
+.SearchBox input:-webkit-autofill:hover,
+.SearchBox input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #000000 !important;
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.SearchBox .MuiOutlinedInput-root:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.SearchBox .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  background-color: white !important;
+}
+
+.SearchBox .MuiOutlinedInput-notchedOutline {
+  border-color: #e0e0e0 !important;
+  border-width: 2px !important;
+}
+
+.SearchBox .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #667eea !important;
+}
+
+.SearchBox .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #667eea !important;
+  border-width: 2px !important;
+}
+
+.SearchBox .MuiInputLabel-root {
+  color: #666 !important;
+  font-weight: 500 !important;
+}
+
+.SearchBox .MuiInputLabel-root.Mui-focused {
+  color: #667eea !important;
+  font-weight: 600;
+}
+
+/* Hide browser autocomplete dropdown */
+.SearchBox input::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+.SearchBox .MuiButton-root {
+  padding: 12px 28px !important;
+  border-radius: 12px !important;
+  font-weight: bold !important;
+  font-size: 0.9rem !important;
+  text-transform: none !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4) !important;
+  transition: all 0.3s ease !important;
+  min-width: 120px;
+  height: 56px;
+}
+
+.SearchBox .MuiButton-root:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6) !important;
+  transform: translateY(-3px);
+}
+
+.SearchBox .MuiButton-root:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+}
+
+.SearchBox .MuiButton-root:disabled {
+  background: #ccc !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+.SearchBox p {
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: #fee;
+  animation: shake 0.5s ease;
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .SearchBox {
+    padding: 5px;
+  }
+  
+  .SearchBox form {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .SearchBox .MuiTextField-root {
+    width: 100%;
+    min-width: unset;
+  }
+  
+  .SearchBox .MuiButton-root {
+    width: 100%;
+    padding: 10px 20px !important;
+  }
+}
